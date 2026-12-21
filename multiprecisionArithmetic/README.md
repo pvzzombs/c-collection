@@ -159,6 +159,11 @@ BigInt_destroy(&b);
 BigInt_destroy(&c);
 ```
 
+### Recommendations
+I recommend using the functions with prefixes (with `u` or `s`); for example `BigInt_add_s` for signed addition, and `BigInt_add_u` for unsigned addition,
+if speed is not concern. The reason behind it is because it makes a temporary, and copies the temporary to the final buffer.
+
+
 ## Performance Results:
 ### 1,000,000th Fibonacci Number Test
 #### Windows 10 x64
