@@ -360,9 +360,9 @@ BigInt_limb_t * BigInt_Bump_Allocator_alloc(BigInt_Bump_Allocator *, int);
 void BigInt_Bump_Allocator_free(BigInt_Bump_Allocator *, int);
 void BigInt_Bump_Allocator_print(BigInt_Bump_Allocator *);
 
-extern BigInt ONE;
-extern BigInt TWO;
-extern BigInt ZERO;
+extern BigInt BIGINT_ONE;
+extern BigInt BIGINT_TWO;
+extern BigInt BIGINT_ZERO;
 
 #if defined(BIGINT_IMPL) || defined(MPA_IMPL)
 
@@ -372,9 +372,9 @@ extern BigInt ZERO;
 
 /* #include "multiprecisionArithmetic.h" */
 
-BigInt ONE;
-BigInt TWO;
-BigInt ZERO;
+BigInt BIGINT_ONE;
+BigInt BIGINT_TWO;
+BigInt BIGINT_ZERO;
 
 void BigInt_reverse_digits_impl(char * arr, int len) {
   int mid = (len - 1) / 2;
@@ -581,15 +581,15 @@ void BigInt_init_fill_max(BigInt * b, int limb_count) {
 }
 
 void BigInt_init_globals() {
-  BigInt_init_zero(&ZERO);
-  BigInt_init_one(&ONE);
-  BigInt_init_two(&TWO);
+  BigInt_init_zero(&BIGINT_ZERO);
+  BigInt_init_one(&BIGINT_ONE);
+  BigInt_init_two(&BIGINT_TWO);
 }
 
 void BigInt_destroy_globals() {
-  BigInt_destroy(&ZERO);
-  BigInt_destroy(&ONE);
-  BigInt_destroy(&TWO);
+  BigInt_destroy(&BIGINT_ZERO);
+  BigInt_destroy(&BIGINT_ONE);
+  BigInt_destroy(&BIGINT_TWO);
 }
 
 void BigInt_copy(BigInt * to, BigInt * from) {

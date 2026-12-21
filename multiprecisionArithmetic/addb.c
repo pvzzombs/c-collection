@@ -26,7 +26,7 @@ int main() {
   
 
   
-  BigInt_add(&c, &ZERO, &ONE);
+  BigInt_add(&c, &BIGINT_ZERO, &BIGINT_ONE);
   
   s = BigInt_to_string(&c);
   printf("Sum is %s\n", s);
